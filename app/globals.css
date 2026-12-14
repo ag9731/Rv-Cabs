@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * RV Cabs design tokens.
+ * Palette taken from the logo: the deep teal of the wordmark and pin,
+ * the leaf green of the car, and the pale lime of its windshield.
+ */
+@theme {
+  --color-ink: #10292e;
+  --color-ink-2: #1b3c42;
+  --color-ink-3: #2b5259;
+  --color-leaf: #3f8a4c;
+  --color-leaf-600: #2f7040;
+  --color-leaf-700: #255a33;
+  --color-lime: #dfe8a2;
+  --color-lime-soft: #eef3cf;
+  --color-sand: #f6f4ec;
+  --color-sand-2: #ece9dc;
+  --color-line: #dedac9;
+  --color-muted: #52625f;
+  /* Darker than WhatsApp's brand green so white text passes WCAG AA */
+  --color-whatsapp: #0f7a40;
+  --color-whatsapp-dark: #0b6334;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(16 41 46 / 0.06), 0 8px 24px -12px rgb(16 41 46 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(16 41 46 / 0.06), 0 22px 40px -18px rgb(16 41 46 / 0.32);
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
+  /* Long-form copy inside landing pages */
+  .prose-rv p {
+    color: var(--color-muted);
+    line-height: 1.75;
+    margin-top: 0.85rem;
+  }
+  .prose-rv ul {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .prose-rv li {
+    position: relative;
+    padding-left: 1.75rem;
+    color: var(--color-ink-2);
+    line-height: 1.6;
+  }
+  .prose-rv li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: var(--color-leaf);
+    box-shadow: 0 0 0 4px var(--color-lime-soft);
+  }
+
+  /* Dotted route motif, echoing the dotted arc in the logo */
+  .route-dots {
+    background-image: radial-gradient(circle, currentColor 1.6px, transparent 2px);
+    background-size: 14px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
