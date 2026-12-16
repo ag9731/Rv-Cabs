@@ -42,7 +42,7 @@ type DataLayerWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-T5DFRMGQ";
 
 export function trackEvent(event: TrackingEventName, params: TrackingParams = {}): void {
   if (typeof window === "undefined") return;

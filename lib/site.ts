@@ -29,12 +29,12 @@ export const site = {
   logo: "/brand/rv-cabs-logo.png",
 
   contact: {
-    /** E.164 format, used for tel: links. PLACEHOLDER */
-    phone: process.env.NEXT_PUBLIC_PHONE ?? PLACEHOLDER_PHONE,
-    /** Digits only with country code, used for wa.me links. PLACEHOLDER */
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "910000000000",
-    /** PLACEHOLDER: set to the client's real enquiry email */
-    email: process.env.NEXT_PUBLIC_EMAIL ?? "",
+    /** E.164 format, used for tel: links. */
+    phone: process.env.NEXT_PUBLIC_PHONE ?? "+918088580308",
+    /** Digits only with country code, used for wa.me links. */
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "918088580308",
+    /** Client enquiry email. */
+    email: process.env.NEXT_PUBLIC_EMAIL ?? "bangalorervcabs@gmail.com",
     /**
      * Street address. Leave empty until the client confirms it; pages and
      * structured data hide the address block while it is empty.

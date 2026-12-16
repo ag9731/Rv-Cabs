@@ -116,9 +116,6 @@ export default function HomePage() {
               knows the road. Tell us your plan and we&apos;ll confirm availability and the fare before you book.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <TrackedLink href="#enquire" event="service_enquiry_click" variant="light" size="lg" track={{ location: "home_hero" }}>
-                Check Vehicle Availability
-              </TrackedLink>
               <WhatsAppButton size="lg" track={{ location: "home_hero" }} />
               <CallButton variant="outline-light" size="lg" track={{ location: "home_hero" }}>
                 Call for Booking

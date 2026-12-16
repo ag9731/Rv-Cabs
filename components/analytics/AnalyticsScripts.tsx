@@ -18,6 +18,8 @@ export function AnalyticsScripts() {
   const ads = validId(ADS_ID, /^AW-\d+$/);
 
   if (gtm) {
+    // GTM-T5DFRMGQ is already installed in <head> in app/layout.tsx.
+    if (gtm === "GTM-T5DFRMGQ") return null;
     return (
       <Script id="gtm" strategy="afterInteractive">
         {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}
