@@ -115,6 +115,11 @@ export function SiteFooter() {
             </li>
           </ul>
         </div>
+
+        <p className="mt-6 text-center text-xs text-white/50 sm:text-left">
+          Designed, Developed &amp; Maintained by{" "}
+          <span className="font-medium text-white/80">Parvi Digital</span>
+        </p>
       </div>
     </footer>
   );
