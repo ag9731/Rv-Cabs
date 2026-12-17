@@ -1,12 +1,11 @@
-import Link from "next/link";
-import { Phone, CalendarCheck } from "lucide-react";
+import { Phone } from "lucide-react";
 import { telHref } from "@/lib/site";
 import { defaultWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 /**
  * Persistent booking bar on small screens. Call and WhatsApp are always one
- * tap away; "Enquire" goes to the contact page form.
+ * tap away.
  */
 export function MobileActionBar() {
   const item = "flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold";
@@ -30,10 +29,6 @@ export function MobileActionBar() {
           <WhatsAppIcon className="size-5" />
           WhatsApp
         </a>
-        <Link href="/contact#enquire" data-track="service_enquiry_click" data-location="mobile_bar" className={`${item} text-ink`}>
-          <CalendarCheck className="size-5" aria-hidden="true" />
-          Enquire
-        </Link>
       </div>
     </nav>
   );

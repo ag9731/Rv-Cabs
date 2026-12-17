@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { LandingContent } from "@/content/types";
 import { serviceJsonLd } from "@/lib/seo";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
-import { CallButton, TrackedLink, WhatsAppButton, type TrackAttrs } from "@/components/ui/cta";
+import { CallButton, WhatsAppButton, type TrackAttrs } from "@/components/ui/cta";
 import { VehicleArt } from "@/components/vehicle/VehicleArt";
 import { Breadcrumbs, CtaBand, FaqList, JsonLd, RelatedLinks, SectionHeading } from "@/components/sections/shared";
 
@@ -28,7 +28,6 @@ export function LandingTemplate({
     c.track.kind === "vehicle"
       ? { location: "hero", vehicle: c.track.vehicle }
       : { location: "hero", service: c.track.service };
-  const ctaEvent = c.track.kind === "vehicle" ? "vehicle_cta_click" : "service_enquiry_click";
 
   return (
     <>
@@ -49,9 +48,6 @@ export function LandingTemplate({
             <h1 className="mt-4 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-[3.4rem]">{c.h1}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{c.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <TrackedLink href="#enquire" event={ctaEvent} variant="light" size="lg" track={track}>
-                {c.primaryCta}
-              </TrackedLink>
               <WhatsAppButton message={c.whatsappMessage} size="lg" track={track} />
               <CallButton variant="outline-light" size="lg" track={track}>
                 Call for Booking
