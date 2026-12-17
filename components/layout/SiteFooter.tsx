@@ -118,7 +118,14 @@ export function SiteFooter() {
 
         <p className="mt-6 text-center text-xs text-white/50 sm:text-left">
           Designed, Developed &amp; Maintained by{" "}
-          <span className="font-medium text-white/80">Parvi Digital</span>
+          <a
+            href="http://parvidigital.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            Parvi Digital
+          </a>
         </p>
       </div>
     </footer>
